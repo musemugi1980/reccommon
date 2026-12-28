@@ -102,3 +102,12 @@ DES/MULTI2) とライセンス確認が要るので第 2 段で扱う。
   その後 reccommon に v0.1.0 タグを打ち、利用側 4 repo はすべて
   タグ参照へ戻した (recmb86 625b233 / recgvmvpfz 41fb724 /
   recpixy c86ab89 / rechz2w 2581898)。
+
+- 第 2 段も完了 (2026-12-28): bcas (recpixy の APDU 語彙・ECM 探索・
+  番組追跡 + recmb86 の T=1 エンジンと ATR 解析) と isdbt
+  (UHFChannelFreqKHz) を追加。移行: recpixy (c18690b、DT181 実機)、
+  recmb86 (DT295 で APDU 往復 + record 実機)、rechz2w は
+  ParseINT のみ採用 (e17b5ef、HZ2W 実機)。recgvmvpfz は不参加
+  (FZ はカード処理が機器側リレーで、INT 応答の並びがホスト側
+  APDU と異なるため)。XZ の選局式は範囲が 13–62 と異なるので
+  isdbt (13–52) へ寄せず従来のまま。
