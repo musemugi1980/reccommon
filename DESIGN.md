@@ -85,3 +85,19 @@ DES/MULTI2) とライセンス確認が要るので第 2 段で扱う。
 ## 未決定事項
 
 なし。実装は別途 go-ahead を受けてから始める。
+
+## 実装メモ (2026-12-28)
+
+- sxvl は第 1 段の移行対象なし: 調査の結果、sxvl repo は TS の
+  パケット化処理を持っていない (discovery / JCP / session のみで、
+  record は recgvmvpfz の SXVL バックエンド側)。USB も使わない。
+  第 2 段 (bcas / isdbt) でも当面は対象外の見込み。
+- 第 1 段は完了 (2026-12-28): recmb86 (30fd38c) / recgvmvpfz
+  (a01f8b3) / recpixy (966228c) / rechz2w (b02eb9f) の 4 repo が
+  移行し、いずれも実機確認済み (torne / FZ-WH / DT181 / HZ2W)。
+  吸収した差分: BulkWriteAll (recpixy の完全書き込み) と
+  StartBulkStream (recmb86 のチャネル版ラッパ) を usbfs に併設。
+  TSStats は recpixy の同名型が復号器専用の別物だったため、
+  reccommon の ts は recmb86 版 (健全性集計) のみ。
+  利用側は当面 replace でローカルの reccommon を参照している。
+  次の区切りで reccommon に v0.x タグを打ち、タグ参照へ戻す。
