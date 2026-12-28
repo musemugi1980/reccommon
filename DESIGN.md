@@ -99,5 +99,6 @@ DES/MULTI2) とライセンス確認が要るので第 2 段で扱う。
   StartBulkStream (recmb86 のチャネル版ラッパ) を usbfs に併設。
   TSStats は recpixy の同名型が復号器専用の別物だったため、
   reccommon の ts は recmb86 版 (健全性集計) のみ。
-  利用側は当面 replace でローカルの reccommon を参照している。
-  次の区切りで reccommon に v0.x タグを打ち、タグ参照へ戻す。
+  その後 reccommon に v0.1.0 タグを打ち、利用側 4 repo はすべて
+  タグ参照へ戻した (recmb86 625b233 / recgvmvpfz 41fb724 /
+  recpixy c86ab89 / rechz2w 2581898)。
