@@ -14,3 +14,13 @@ func TestUHFChannelFreq(t *testing.T) {
 		t.Fatal("ch12 は範囲外のはず")
 	}
 }
+
+func TestUHFChannelForFreq(t *testing.T) {
+	ch, err := UHFChannelForFreqKHz(557143)
+	if err != nil || ch != 27 {
+		t.Fatalf("557143 kHz = ch%d, %v", ch, err)
+	}
+	if _, err := UHFChannelForFreqKHz(500000); err == nil {
+		t.Fatal("500000 kHz はどのチャンネルでもないはず")
+	}
+}

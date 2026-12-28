@@ -14,3 +14,20 @@ func UHFChannelFreqKHz(ch int) (uint32, error) {
 	}
 	return uint32(473143 + (ch-13)*6000), nil
 }
+
+// UHFChannelForFreqKHz は中心周波数 (kHz) から UHF 物理チャンネルを
+// 逆引きする。どのチャンネルの中心とも 500 kHz 以内で合わなければ
+// エラー。
+func UHFChannelForFreqKHz(freqKHz uint32) (int, error) {
+	for ch := 13; ch <= 52; ch++ {
+		center, _ := UHFChannelFreqKHz(ch)
+		diff := int64(freqKHz) - int64(center)
+		if diff < 0 {
+			diff = -diff
+		}
+		if diff <= 500 {
+			return ch, nil
+		}
+	}
+	return 0, fmt.Errorf("周波数 %d kHz に対応する UHF チャンネルがない", freqKHz)
+}
